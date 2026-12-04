@@ -231,14 +231,14 @@
 
 
 \title{MATH 6112. FALL 2026. ASSIGNMENT 4.}
-\date{Due on November 23, 2026}
+\date{Due on November 30, 2026}
 \author{{\textbf{Zejia Chen}} \\ \textbf{GTID: 904178159}}
 
 \pgfplotsset{compat=1.18} 
 \begin{document}
 \maketitle
-For Hermitian matrix $A \in \C^{n\times n}$, we use $\lambda_1(A)\leq \cdots \leq \lambda_n(A)$ to denote the eigenvalues of $A$.
 \section*{Problem 1}
+For Hermitian matrix $A \in \C^{n\times n}$, we use $\lambda_1(A)\leq \cdots \leq \lambda_n(A)$ to denote the eigenvalues of $A$.
 \textbf{(i)}
 We have that 
 \begin{equation}\label{eq:P1_1}
@@ -247,8 +247,8 @@ We have that
 where the last equality follows from $\det\tp{\lambda I - B^{-1/2}AB^{-1/2}} = \det\tp{\lambda I - B^{-1}A}$.
 Since $A$ is Hermitian, $B^{-1/2}AB^{-1/2}$ can be diagonalized: $B^{-1/2}AB^{-1/2} = V\Lambda V^*$, where $\Lambda$ is the diagonal matrix of eigenvalues of $B^{-1/2}AB^{-1/2}$.
 Hence, $B^{-1}A = B^{-1/2}V\Lambda V^*B^{1/2}$, that is, $B^{-1}A$ is diagonalizable.
-Therefore, all the eigenvalues of $B^{-1}A$ has its cooresponding eigenvector.
-Suppose $B^{-1}A v = \lambda_1(B^{-1}A)v$, then $Av = \mu Bv$ and $x^*Ax = \mu x^*Bx = \mu \norm{B^{1/2}x}_2$, which gives the minimum value in \Cref{eq:P1_1}.
+Therefore, Each eigenvalue of $B^{-1}A$ has its corresponding eigenvector.
+Suppose $B^{-1}A v = \lambda_1(B^{-1}A)v$, then $Av = \mu Bv$ and $v^*Av = \mu v^*Bv = \mu \norm{B^{1/2}v}_2$, which gives the minimum value in \Cref{eq:P1_1}.
 \\\textbf{(ii)}
 Let $w_1\ldots w_n$ be the eigenvectors of $B^{-1/2}AB^{-1/2}$ with corresponding eigenvalues $\mu_1=\mu\leq\mu_2\leq\ldots \leq\mu_n$.
 Suppose $w_1,\ldots w_n$ are orthonormal since $B^{-1/2}AB^{-1/2}$ is Hermitian.
@@ -276,7 +276,7 @@ $$
 $$
 $e^{A^*t}e^{At}$ is Hermitian, positive semidefinite and so is $B$.
 For any $v\neq 0$, $e^{0\cdot A}v = v \neq 0$.
-Since $t\mapsto e^{tA} v$ is continuous, there exists $\delta > 0$ such that $e^{tA}v \neq 0$ for any $t\geq \delta$.
+Since $t\mapsto e^{tA} v$ is continuous, there exists $\delta > 0$ such that $e^{tA}v \neq 0$ for any $t\in [0,\delta]$.
 Therefore,
 $$
     \int_0^\infty v^*e^{tA^*}e^{tA}v \dif t = 
@@ -301,7 +301,7 @@ $$
 since $e^{tA}\to 0$ as $t\to \infty$.
 \\\textbf{(c)} 
 We first assume that $A$ is diagonalizable.
-Let $v_1,\ldots,v_n$ be linear independent eigenvectors of $A$ with eigenvalues $a_i + b_i\-i$ ($a_i < 0$ for $i\in[n]$).
+Let $v_1,\ldots,v_n$ be linearly independent eigenvectors of $A$ with eigenvalues $a_i + b_i\-i$ ($a_i < 0$ for $i\in[n]$).
 Therefore, for any $i\in[n]$, by Euler's formula,
 $$
     e^{tA}v_i = \sum_{k=1}^n \frac{t^AA^kv_i}{k!} = \sum_{k=1}^n \frac{t^A(a_i+b_i\-i)v_i}{k!} = e^{a_i+\-i b_i}v_i = e^{ta_i}(\cos tb_i + \-i\sin tb_i)v_i
@@ -332,7 +332,7 @@ We have that
 $$
     v^\top Av = \sum_{i=1}^n \lambda_i \inner{v}{u_i}^2 = 0\implies (\forall i\in[n], \lambda_i\inner{v}{u_i}=0)\lor (\lambda_1 > 0\land \lambda_n < 0).
 $$
-Since $Av = \sum_{i=0}^n \lambda_i\inner{v}{u_i}u_i \neq 0$, we conclude that $\lambda_1 > 0$ and $\lambda_n < 0$.
+Since $Av = \sum_{i=1}^n \lambda_i\inner{v}{u_i}u_i \neq 0$, we conclude that $\lambda_1 > 0$ and $\lambda_n < 0$.
 \\$\impliedby:$ Define $u(t) = tu_1 + (1-t)u_n$.
 For any $t\in[0,1]$, the following holds,
 $$
@@ -346,7 +346,163 @@ That is, $u(t')^\top Au(t') = 0$ and $Au(t') \neq 0$.
 Hence, $u(t')$ is the non-trivial isotropic vector.
 
 \section*{Problem 4}
-\section*{Problem 5}
-\section*{Problem 6}
 
+Since $A(t_0)$ is full rank, $R_0$ is full rank, that is, invertible.
+Define $B(t) = Q_0^\top A(t)R_0^{-1}$.
+Therefore, by definition, $B(t_0)$ is the identity matrix and $B(t)\in \+C^k([a,b],\C^{m\times n})$.
+For each $t\in [a,b]$, applying the Gram-Schmidt process, we have that 
+$$
+    Q_0^\top A(t) R_0^{-1} = B(t) = Q'(t)R'(t) \qquad\text{and}\qquad Q'(t_0), R'(t_0)\text{ are identity}.
+$$
+Since the entries of $Q'(t)$ and $R'(t)$ are polynomial of the entries of $B(t)$, $B(t)\in \+C^k([a,b],\C^{m\times n})$ implies $Q'(t),R'(t)\in \+C^k([a,b],\C^{m\times n})$ for $t\in[a,b]$.
+Let $Q(t) = Q_0^\top Q'(t)$ and $R(t) = R'(t)R_0$, then $Q(t),R(t)\in \+C^k([a,b],\C^{m\times n})$ for $t\in[a,b]$.
+We have that
+$$
+    Q(t)^\top Q(t) = Q'(t)^\top Q_0 Q_0^\top Q'(t)
+    = Q'(t)^\top Q'(t) = I_m,
+$$
+and $R(t)$ is upper triangular since both $R'(t)$ and $R_0$ are upper triangular.
+$Q'(t_0), R'(t_0)\text{ are identity}$ implies that $Q(t_0) = Q_0$ and $R(t_0) = R_0$.
+
+For uniqueness, fix full rank $A$, let $A = Q_1 R_1 = Q_2R_2$ be two QR decomposition.
+Let $U = R_1R_2^{-1}$.
+We have that $Q_1 U U^* Q_1^* = Q_2Q_2^* = I$, imply that $UU^* = I$.
+Since $R_1,R_2$ are upper triangular, $U$ is also upper triangular.
+Then $U^{-1} = U^*$ is both upper and lower triangular, imply that $U$ is diagonal.
+Since the diagonal elements of $R_1$ and $R_2$ are positive, we have that the diagonal elements of $U$ are also postive, implying that $U = I$ by $U^{-1} = U^*$.
+Therefore, $R_1 = R_2$ and $Q_1 = Q_2$ and the decomposition is unique.
+
+\section*{Problem 5}
+\textbf{(i)}
+We have that
+$$
+    A(t) = \underbrace{\frac {\sgn(t)^d}{\sqrt{t^{2k+2-2d}+1}}\begin{pmatrix}
+        t^{k-d}|t|\\1
+    \end{pmatrix}}_{Q(t) = }\underbrace{\begin{pmatrix}
+        |t|^{d}\sqrt{t^{2k+2-2d}+1}
+    \end{pmatrix}}_{R(t) = },
+$$
+where we define $0^0 = 0$.
+
+For $d\leq k$, since $\sqrt{t^{2k+2-2d}+1} \in \+C^\infty(\R,\R)$, we can ignore this term when analyzing the smoothness of $Q(t)$ and $R(t)$.
+If $d$ is even, note that 
+$$
+    \lim_{t\to 0^+}\frac{\dif^{k-d+1} }{\dif t^{k-d+1}}t^{k-d}|t| > 0 > \lim_{t\to 0^-}\frac{\dif^{k-d+1} }{\dif t^{k-d+1}}t^{k-d}|t|,
+$$
+$$
+    \lim_{t\to 0^+}\frac{\dif^{k-d} }{\dif t^{k-d}}t^{k-d}|t| = 0 =\lim_{t\to 0^-}\frac{\dif^{k-d} }{\dif t^{k-d}}t^{k-d}|t|,
+$$
+we conclude that $Q(t) \in \+C^{k-d}(\R,\R)$ but $Q(t) \notin \+C^{k-d+1}(\R,\R)$.
+If $d$ is odd, then we have that $Q(t) = \begin{pmatrix}
+        t^{k-d+1}\\\sgn(t)
+    \end{pmatrix}/\sqrt{t^{2k+2-2d}+1}$ and $Q(t)$ is not continuous at $t=0$.
+For $R(t)$, $R(t) = t^{d}$ if $d$ is even and $R(t) = \sgn(t)t^{d}$ if $d$ is odd.
+Therefore,
+\begin{equation}\label{eq:P5}
+    R(t) \in \begin{cases}
+        \+C^{\infty}(\R,\R) &, 2\mid d
+        \\\+C^{d-1}(\R,\R)\setminus \+C^{d}(\R,\R)  &, 2\nmid d
+    \end{cases} .
+\end{equation}
+For $d = k+1$, then $Q(t) = \begin{pmatrix}
+    \sgn(t)^{d+1}\\\sgn(t)^{d}
+\end{pmatrix}/\sqrt{1+\ind[t\neq0]}$, which is not continuous.
+For $R(t)$, we still have the smoothness in \Cref{eq:P5}.
+\\\textbf{(ii)}
+We have that
+$$
+    A(t) = \underbrace{\frac 1{\sqrt{t^{2k+2-2d}+1}}\begin{pmatrix}
+        \sgn(t)^d t^{k-d}|t| & 1\\
+        \sgn(t)^d & -t^{k-d}|t|
+    \end{pmatrix}}_{Q(t) = }\underbrace{\frac{1}{\sqrt{t^{2k+2-2d}+1}}\begin{pmatrix}
+        |t|^d(1+t^{2k+2-2d}) & \sgn(t)^dt^{k-d}|t|\\
+        0 & 1
+    \end{pmatrix}}_{R(t) = }.
+$$
+By the same argument in \textbf{(i)}, we conclude that
+\begin{itemize}
+    \item [1.] $d\leq k$. If $d$ is even, both $Q(t)$ and $R(t)$ are in $\+C^{k-d}(\R,\R)\setminus \+C^{k-d-1}(\R,\R)$.
+    If $d$ is odd,  $Q(t)$ is not continuous at $t=0$ and $R(t)$ is in $\+C^{d-1}(\R,\R)\setminus \+C^{d}(\R,\R)$.
+    \item [2.] $d = k+1$. $Q(t)$ is not continuous at $t=0$.
+    For even $d$, $R(t)$ are not continuous.
+    For odd $d$, $R(t)\in\+C^{d-1}(\R,\R)\setminus \+C^{d}(\R,\R)$.
+\end{itemize}
+
+
+\section*{Problem 6}
+\textbf{(a)} 
+We show that 
+\begin{equation}\tag{*}\label{eq:P6_1}
+    \text{for fixed }j, \inner{p_i}{p_j}_w = 0 \text{ for any }i < j. 
+\end{equation}
+Since $p_{-1}(x) = 0$, $\inner{p_{-1}}{p_0}_w = 0$ holds.
+Suppose that \eqref{eq:P6_1} holds for some $j\in \N$ and we need to prove for $j+1$.
+For any $i \leq j+1$, by I.H., we have that 
+$$
+    \inner{p_i}{p_{j+1}}_w = \inner{p_i}{x^{j+1}}_w - \sum_{k=0}^j \frac{\inner{x^{j+1}}{p_k}_w}{\norm{p_k}_w^2}\inner{p_i}{p_k}_w
+    = \inner{p_i}{x^{j+1}}_w - \frac{\inner{x^{j+1}}{p_i}_w}{\norm{p_i}_w^2}\inner{p_i}{p_i}_w = 0,
+$$
+where the last equality follows from $\inner{f}{g}_w = \inner{g}{f}_w$ for any polynomial $f,g$.
+Taking union over $j\in \N$, we claim that $p_{0},p_1,\cdots$ are monic orthogonal polynomials.
+\\\textbf{(b)}
+We first prove the following claim.
+\begin{claim}\label{claim:P6}
+    Let $\{p_i\}_{i\geq 0}$ be the monic orthogonal polynomials defined in the problem statement.
+    We have that for any $j\geq 1$ and polynomial $q$ with $\deg q <j$, $\inner{p_j}{q} = 0$ holds.  
+\end{claim}
+\begin{proof}
+    Let $d = \deg q < j$.
+    By the Gram-Schmidt process, we have that $q = \sum_{i=0}^k \frac{\inner{q}{p_i}_w}{\norm{p_i}_w^2} p_i$.
+    Therefore,
+    \[
+        \inner{p_j}{q} = \sum_{i=0}^k \frac{\inner{q}{p_i}_w}{\norm{p_i}_w^2} \inner{p_j}{p_i} = 0. \qedhere
+    \]
+\end{proof}
+Fix $j\geq 1$.
+Since both $p_j$ and $xp_{j-1}$ are monic polynomials of degree $j$, by the Gram-Schmidt process, $xp_{j-1} - p_j$ can be expressed as the linear combination of $p_0,\ldots,p_{j-1}$.
+Also, we have that for any $k<j-2$.
+$$
+    \inner{xp_{j-1} - p_j}{p_k}_w = \inner{xp_{j-1}}{p_k}_w
+    = \int_a^b p_{j-1}(x)p_k(x)xw(x)dx = \inner{p_{j-1}}{xp_k}_w = 0,
+$$
+where the last equality follows from \Cref{claim:P6}.
+Therefore, we conclude that 
+$$
+    xp_{j-1} - p_j = \frac{\inner{xp_{j-1} - p_j}{p_{j-1}}}{\norm{p_{j-1}}_w^2} p_{j-1} + \frac{\inner{xp_{j-1} - p_j}{p_{j-2}}}{\norm{p_{j-2}}_w^2} p_{j-2} .
+$$
+Since $\frac{\inner{xp_{j-1} - p_j}{p_{j-1}}}{\norm{p_{j-1}}_w^2} = \frac{\inner{xp_{j-1}}{p_{j-1}}}{\norm{p_{j-1}}_w^2} = \alpha_j$, it is sufficient to show that $\frac{\inner{xp_{j-1} - p_j}{p_{j-2}}}{\norm{p_{j-2}}_w^2} = \beta_j$.
+We have that 
+$$
+\frac{\inner{xp_{j-1} - p_j}{p_{j-2}}}{\norm{p_{j-2}}_w^2} = \frac{\inner{xp_{j-1}}{p_{j-2}}}{\norm{p_{j-2}}_w^2} = \frac{\inner{p_{j-1}}{xp_{j-2}}}{\norm{p_{j-2}}_w^2} 
+= \beta_j + \frac{\inner{p_{j-1}}{xp_{j-2} - p_{j-1}}}{\norm{p_{j-2}}_w^2} .
+$$
+Note that $xp_{j-2} - p_{j-1}$ is a polynomial of degree at most $j-2$, $\inner{p_{j-1}}{xp_{j-2} - p_{j-1}} = 0$ by \Cref{claim:P6}, which completes our proof.
+\\\textbf{(c-e)}
+Since the three terms relation holds, we have that $p_j(x)$ is the characteristic polynomial of the following tridiagonal matrix:
+$$
+    p_n(x) = \det\tp{\lambda x -\begin{pmatrix}
+        \alpha_1 & \sqrt{\beta_2} & 0 & \cdots & 0\\
+        \sqrt{\beta_2} & \alpha_2 & \sqrt{\beta_3} & \cdots & 0\\
+        \vdots & \vdots & \vdots & \ddots & \vdots\\
+        \cdots & \cdots & \cdots & \cdots & \alpha_n 
+    \end{pmatrix} } .
+$$
+Since $\beta_j \neq 0$ for $j \geq 2$, the tridiagnoal matrix is unreduced.
+By Theorem 5.2.66 in lecture notes, we complete the proof of \textbf{(c)} and \textbf{(e)}.
+
+For \textbf{(d)}, we prove by contradiction.
+Suppose the zeros of $p_j(x)$ are $\+Z := \{z_1,\ldots,z_k\}$ and $|\+Z\cap (a,b)| = k < j$.
+Define $q = \prod_{z_i\in \+Z\cap (a,b)} (x-z_i)$.
+For any $x\in (a,b)\setminus \+Z$,
+$$
+    \sgn(p_j(x)q(x)) = \sgn\tp{\prod_{z_i\in \+Z\cap (a,b)}(x-z_i)^2\prod_{z_i\notin \+Z\cap (a,b)}(x-z_i)}
+    = \sgn\tp{\prod_{z_i\notin \+Z\cap (a,b)}(x-z_i)},
+$$
+which is a fixed.
+Therefore, since the weight function is positive and the measure of $\+Z$ is zero, we conclude that
+$$
+    \inner{p_j}{q}_w = \int_a^b p_j(x)q(x)w(x)\dif x
+    = \sgn\tp{\prod_{z_i\notin \+Z\cap (a,b)}(x-z_i)}\cdot \int_{(a,b)\setminus \+Z} \abs{p_j(x)q(x)w(x)}\dif x \neq 0,
+$$
+which contradicts $\inner{p_j}{q}_w = 0$ followed by \Cref{claim:P6} and $\deg q < j$.
 \end{document}
